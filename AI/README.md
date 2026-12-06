@@ -58,6 +58,19 @@ Invalid input (empty file, wrong columns, text in number columns, end before sta
 message instead of crashing. Try `data/sample/sensor_readings_invalid.csv` and
 `data/sample/sensor_readings_dirty.csv`.
 
+## Example inputs and expected behaviour
+
+| Input (in `data/sample/`) | Where to use it | Expected behaviour |
+|---|---|---|
+| `sensor_readings_labelled.csv` | page 1 or 2 | passes validation; page 2 shows accuracy ≈ 0.99 against the true labels |
+| `sensor_readings_dirty.csv` | page 1 | yellow warnings (missing, impossible, text values, 15 duplicates); cleaning fixes all of them |
+| `sensor_readings_invalid.csv` | page 1 | red message "This file can't be used: This is not a sensor file…"; the app does not crash |
+| `bookings_sample.csv` | page 1 (Room bookings) | 3 validation warnings, leakage columns removed, charts by lead time and history |
+| `campus_bookings_demo.csv` + `sensor_readings_unlabelled.csv` | page 4 (default) | 21 bookings: 10 used, 11 ghost bookings, 16.5 kWh wasted, 4.3 h unbooked use |
+| No-show form: 60 days ahead, 3 past cancellations | page 3 | risk ≈ 51 % (high) vs ≈ 6 % for 7 days ahead and no cancellations |
+
+All of these are also checked automatically by `python -m pytest`.
+
 ## Project structure
 
 ```

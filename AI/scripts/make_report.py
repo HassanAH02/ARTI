@@ -109,6 +109,12 @@ table([["User", "Need", "How the system helps"],
        ["Faculty / IT", "Trustworthy, explainable, privacy-friendly tool",
         "Simple models with feature importance; no cameras, no personal data"]],
       [3.5, 6, 7])
+p("<b>Why AI is appropriate.</b> Neither question has a reliable fixed rule. \"CO2 above 800 ppm\" "
+  "fails when a window is open, \"lights on\" fails on sunny days, and no single booking field "
+  "predicts a no-show. Machine learning combines several weak signals and learns the thresholds "
+  "from labelled examples, and it can be re-trained when the rooms or the students change. "
+  "<b>Expected outputs:</b> a no-show risk (0–1) per booking, an occupied/empty prediction per "
+  "minute, and a per-booking verdict (Used, Ghost booking, No sensor data) with wasted kWh.")
 p("<b>Requirements:</b> accept booking and sensor files (CSV); validate and reject bad files "
   "with a clear message; predict no-show risk for a booking; detect whether a room is occupied "
   "from environmental sensors; combine both into an audit; show charts and allow downloads.")
@@ -231,6 +237,11 @@ story.append(Table([[Image(str(FIG / "occ_confusion_door_open.png"), 6 * cm, 5.3
                      Image(str(FIG / "occ_importance.png"), 8 * cm, 5.3 * cm)]]))
 story.append(Paragraph("Figure 5. Door-open week confusion matrix (80 wrong minutes of 9,752) and "
                        "permutation importance: the model relies mainly on light.", CAP))
+p("<b>Error analysis.</b> Of the 137 wrong minutes across both test weeks, 111 (81 %) fall within "
+  "10 minutes of a moment when people arrived or left. 123 are false alarms (predicted occupied, "
+  "really empty) with an average light level of about 440 lux, i.e. the lights were still on just "
+  "after people left; only 14 are missed occupied minutes. For the audit this is harmless: a few "
+  "extra occupied minutes at the edge of a booking do not change its verdict.")
 p("<b>Interpretation.</b> Logistic regression won: the problem is close to linear in light, CO2 "
   "and temperature, and the simpler model generalised best to unseen days, while the tree models "
   "fitted the training week more closely. Its fold scores varied more (one fold, two days with "
