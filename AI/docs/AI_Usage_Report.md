@@ -45,9 +45,8 @@ All metrics in the report come from `outputs/summary.json`, produced by running
 
 ## 4. What the team did independently
 
-> **Draft, to be checked and completed by the team before submission.** It lists only what we
-> can show from our own work; add anything each member did that is missing, and remove anything
-> that is not accurate.
+> Roles follow the team vote. Each member should read their line and correct it if anything is
+> not accurate before submission.
 
 **Before and around the AI assistance**
 * **Built the system this project extends.** The CSC-305 *Smart University Resource Optimizer*
@@ -68,8 +67,20 @@ All metrics in the report come from `outputs/summary.json`, produced by running
   (`streamlit run app.py`); the pipeline retrained the models and reproduced the reported
   results (occupancy F1 0.97 / 0.98, no-show ROC AUC 0.77).
 * Checked the app pages, including the invalid and dirty sample files.
-* *(Each member: add what you reviewed or tested, e.g. read a module and can explain it, checked
-  a dataset license, checked a figure in the report.)*
+* Each member is responsible for reviewing, checking and explaining the part assigned by the
+  team vote:
+  * **Anas Almaghshi**: data loading, validation and cleaning (`data_io.py`, `cleaning.py`),
+    including the dirty and invalid sample files and the dataset licenses.
+  * **Salman Al Safwan**: exploration and visualizations (`eda.py`) and the figures in the report
+    and slides.
+  * **Mishary Al-Khalb**: the occupancy detector (features, model comparison, evaluation) in
+    `features.py` and `models.py`.
+  * **Hilan Alajmi**: the no-show predictor (campus field mapping, model comparison, threshold
+    and evaluation).
+  * **Turki Al Sugair**: the Streamlit app, the ghost-booking audit page and the test suite
+    (`app.py`, `ghost.py`, `tests/`).
+  * **Hassan Adnan ALHashim**: team lead; the report, this AI usage report and the slides, and
+    the overall demo.
 
 **Roles (agreed by team vote)**
 * Hassan Adnan ALHashim: Team lead · report · AI usage report · slides and presentation
@@ -80,8 +91,8 @@ All metrics in the report come from `outputs/summary.json`, produced by running
 * Salman Al Safwan: Exploration and visualizations (eda.py), report figures
 
 **Understanding and presentation**
-* Each member studied `docs/WHY_AND_HOW.md` for their part of the demo and prepared to explain
-  it without the AI. *(Confirm before submission.)*
+* Each member uses `docs/WHY_AND_HOW.md` and `docs/DEMO_SCRIPT.md` to prepare their part of the
+  demo and must be able to explain it without the AI.
 
 **Statement.** The code, report and slides were generated with Claude Code under our direction.
 The project idea, the CSC-305 system it builds on, the scope decisions, the topic registration,
