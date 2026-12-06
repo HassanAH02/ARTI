@@ -22,7 +22,6 @@ public data by our own pipeline.
 | 3 | "The topic is about Education" | framing as AI for Education |
 | 4 | Build the data pipeline, both models, the Streamlit app, tests and documents | the code in `src/`, `app.py`, `tests/` and the report |
 | 5 | "Make slides active ... using HTML" | the animated presentation `docs/presentation/index.html` |
-| 6 | "Is it ok in the Project Requirements?" | a check against every guideline; added "why AI", error analysis and expected behaviour of sample inputs |
 
 ## 3. Verification and corrections
 
