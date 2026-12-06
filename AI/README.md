@@ -105,7 +105,8 @@ for a booking to count as "used", or the assumed room power for energy estimates
 ## Documents
 
 * [docs/ARTI303_Project_Report.pdf](docs/ARTI303_Project_Report.pdf): full report
-* [docs/ARTI303_Presentation.pptx](docs/ARTI303_Presentation.pptx): slides
+* [docs/presentation/index.html](docs/presentation/index.html): **animated HTML slides** (open in any browser; → next, ← back, F full screen, O overview, N speaker notes)
+* [docs/ARTI303_Presentation.pptx](docs/ARTI303_Presentation.pptx): the same slides as PowerPoint
 * [docs/AI_Usage_Report.md](docs/AI_Usage_Report.md): AI tool usage log
 * [docs/WHY_AND_HOW.md](docs/WHY_AND_HOW.md): every design decision explained, for the demo
 * [TOPIC_REGISTRATION.md](TOPIC_REGISTRATION.md): entry for the course topic sheet

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghost Booking Detector · ARTI303 · Team 2</title>
+<style>
+:root{--bg:#0b1424;--panel:#13213a;--panel2:#1a2d4d;--ink:#eef3fb;--mute:#93a4bf;--blue:#4c9be8;
+--cyan:#3fd0c9;--green:#48c78e;--red:#f2616b;--amber:#f5b748;--violet:#a78bfa;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050a14;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center;
+ background:radial-gradient(1200px 700px at 85% -10%,#1d3a66 0%,transparent 60%),radial-gradient(900px 600px at -10% 110%,#103a44 0%,transparent 55%),var(--bg);
+ border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.slide{position:absolute;inset:0;padding:70px 90px 80px;opacity:0;pointer-events:none;
+ transform:translateX(80px) scale(.98);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+.slide.past{transform:translateX(-80px) scale(.98)}
+h1{font-size:76px;line-height:1.05;font-weight:800;letter-spacing:-1.5px}
+h2{font-size:50px;font-weight:800;letter-spacing:-.8px;margin-bottom:10px}
+.kicker{color:var(--cyan);font-weight:700;letter-spacing:3px;text-transform:uppercase;font-size:18px;margin-bottom:14px}
+.sub{color:var(--mute);font-size:24px;margin-bottom:34px}
+p,li{font-size:26px;line-height:1.45}
+.mute{color:var(--mute)}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--blue) 50%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* fragments */
+.f{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.f.on{opacity:1;transform:none}
+.f.left{transform:translateX(-40px)} .f.left.on{transform:none}
+.f.zoom{transform:scale(.85)} .f.zoom.on{transform:none}
+/* cards */
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid #27406a;border-radius:18px;padding:28px 30px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.row{display:flex;gap:28px}
+.col{flex:1}
+.big{font-size:96px;font-weight:800;line-height:1}
+.pill{display:inline-block;padding:6px 14px;border-radius:999px;font-size:17px;font-weight:700;background:#21375c;color:var(--cyan);margin-right:8px}
+.bul li{list-style:none;padding-left:40px;position:relative;margin:14px 0}
+.bul li::before{content:"";position:absolute;left:6px;top:15px;width:14px;height:14px;border-radius:4px;background:var(--cyan);transform:rotate(45deg)}
+/* chrome */
+#bar{position:absolute;left:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .5s ease;z-index:5}
+#foot{position:absolute;left:90px;right:90px;bottom:22px;display:flex;justify-content:space-between;color:#5d7090;font-size:16px;z-index:5}
+#hint{position:fixed;right:18px;bottom:14px;color:#6b7c99;font-size:13px;z-index:10;transition:opacity 1s}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:32vh;overflow:auto;background:rgba(8,14,26,.96);border-top:2px solid var(--cyan);padding:16px 26px;font-size:17px;line-height:1.5;color:#cfe0f5;display:none;z-index:20}
+#notes b{color:var(--cyan)}
+body.overview #stage .slide{transition:none}
+#grid{position:fixed;inset:0;background:#050a14;display:none;z-index:30;overflow:auto;padding:30px;
+ grid-template-columns:repeat(4,1fr);gap:18px}
+#grid .th{background:var(--panel);border:2px solid #23395e;border-radius:10px;padding:18px;cursor:pointer;height:150px}
+#grid .th:hover{border-color:var(--cyan)}
+#grid .th b{display:block;color:var(--cyan);font-size:13px;margin-bottom:6px}
+#grid .th span{font-size:19px;font-weight:700}
+/* title slide */
+.rooms{position:absolute;right:90px;top:170px;display:grid;grid-template-columns:repeat(5,92px);gap:16px}
+.room{height:92px;border-radius:14px;background:#16284a;border:2px solid #24406c;position:relative;transition:background .6s,border-color .6s,box-shadow .6s}
+.room::after{content:attr(data-l);position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:12px;color:#7f93b4;font-weight:700}
+.room.used{background:#163f36;border-color:var(--green);box-shadow:0 0 22px rgba(72,199,142,.35)}
+.room.ghost{background:#4a1d28;border-color:var(--red);box-shadow:0 0 22px rgba(242,97,107,.45);animation:pulse 1.6s infinite}
+.room.ghost::before{content:"👻";position:absolute;inset:0;display:grid;place-items:center;font-size:36px}
+.room.used::before{content:"🧑‍🎓";position:absolute;inset:0;display:grid;place-items:center;font-size:34px}
+@keyframes pulse{50%{box-shadow:0 0 4px rgba(242,97,107,.2)}}
+/* pipeline */
+.pipe{display:flex;gap:14px;margin-top:30px}
+.step{flex:1;background:var(--panel);border:2px solid #23395e;border-radius:16px;padding:20px 12px;text-align:center;position:relative;transition:all .5s}
+.step .n{font-size:15px;color:var(--mute);font-weight:700}
+.step .t{font-size:23px;font-weight:800;margin-top:6px}
+.step .i{font-size:36px}
+.step.lit{border-color:var(--cyan);background:#123a4a;transform:translateY(-8px);box-shadow:0 14px 30px rgba(63,208,201,.25)}
+.step:not(:last-child)::after{content:"›";position:absolute;right:-15px;top:40%;color:var(--cyan);font-size:30px;font-weight:800}
+.detail{margin-top:34px;min-height:220px}
+/* charts */
+svg text{fill:var(--ink);font-family:inherit}
+.bar{transition:width 1.1s cubic-bezier(.2,.8,.2,1),height 1.1s cubic-bezier(.2,.8,.2,1),y 1.1s cubic-bezier(.2,.8,.2,1)}
+.shot{border-radius:12px;border:1px solid #2a4570;box-shadow:0 16px 40px rgba(0,0,0,.45);width:100%}
+.legend span{display:inline-flex;align-items:center;gap:8px;margin-right:22px;font-size:18px;color:var(--mute)}
+.legend i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:20px}
+.team .card{padding:22px 24px}
+.team .card b{font-size:24px;display:block;margin-bottom:6px}
+.team .card span{color:var(--mute);font-size:19px}
+.avatar{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:21px;margin-bottom:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#0b1424}
+.gauge-wrap{position:relative;width:300px;height:170px}
+table.t{border-collapse:collapse;width:100%;font-size:22px}
+table.t td,table.t th{padding:11px 14px;border-bottom:1px solid #24406c;text-align:left}
+table.t th{color:var(--mute);font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:1px}
+.win{color:var(--green);font-weight:800}
+.qa{font-size:150px;font-weight:900;line-height:1}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide" data-title="Title" data-notes="<b>Hassan:</b> Good morning. We are Team 2. Our project is the Ghost Booking Detector, an AI for smart campus learning spaces, in the AI for Education track. It extends the room-booking app we built in CSC-305.">
+ <div style="margin-top:120px;max-width:760px">
+  <div class="kicker f on">ARTI303 Final Project · AI for Education</div>
+  <h1 class="f on"><span class="grad">Ghost Booking</span><br>Detector</h1>
+  <p class="sub f on" style="margin-top:22px">AI for smart campus learning spaces</p>
+  <p class="mute f on" style="font-size:21px">Group 5MA2 · Team 2<br>Hassan Adnan ALHashim · Anas Almaghshi · Mishary Al-Khalb<br>Hilan Alajmi · Turki Al Sugair · Salman Al Safwan</p>
+ </div>
+ <div class="rooms" id="titleRooms"></div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide" data-title="The problem" data-notes="<b>Problem:</b> Students can't find study rooms, yet booked rooms sit empty: ghost bookings. In our booking data 37% of bookings were never used. The booking app knows a room is reserved, not whether it is used.">
+ <div class="kicker">The problem</div>
+ <h2>Booked… but <span style="color:var(--red)">empty</span></h2>
+ <p class="sub">Students are turned away from rooms that nobody is using.</p>
+ <div class="row" style="margin-top:20px">
+  <div class="col">
+   <ul class="bul">
+    <li class="f">Students can't find a free study room at busy hours</li>
+    <li class="f">Yet many booked rooms stay empty: the person never came</li>
+    <li class="f">These <b style="color:var(--red)">ghost bookings</b> block other students and waste lights + AC</li>
+    <li class="f">Our CSC-305 booking app knows a room is <i>reserved</i>, not whether it is <i>used</i></li>
+   </ul>
+  </div>
+  <div class="card f zoom" style="width:460px;text-align:center;align-self:flex-start">
+   <div class="big" style="color:var(--red)"><span class="count" data-to="37" data-dec="0">0</span>%</div>
+   <p class="mute" style="margin-top:10px">of <span class="count" data-to="118565">0</span> bookings in our<br>booking dataset were <b style="color:var(--ink)">never used</b></p>
+  </div>
+ </div>
+</section>
+
+<!-- 3 SOLUTION -->
+<section class="slide" data-title="Our solution" data-notes="<b>Solution:</b> Two AI models. Before a booking the no-show predictor gives a risk, so we can send a reminder or release the room. After the booking the occupancy detector reads cheap room sensors to check whether anyone came. Together they produce the ghost-booking audit.">
+ <div class="kicker">Our solution</div>
+ <h2>Two AI models, one question each</h2>
+ <div class="row" style="margin-top:40px;align-items:stretch">
+  <div class="card col f left">
+   <span class="pill">BEFORE the booking</span>
+   <h3 style="font-size:34px;margin:18px 0 10px">🔮 No-show predictor</h3>
+   <p class="mute">“Will this booking be used?”</p>
+   <p style="margin-top:16px;font-size:22px">lead time · length · group size · user history · role · day → <b style="color:var(--amber)">risk 0–1</b></p>
+   <p style="margin-top:12px;font-size:22px">➜ remind the student, or release the room</p>
+  </div>
+  <div class="card col f">
+   <span class="pill">AFTER the booking</span>
+   <h3 style="font-size:34px;margin:18px 0 10px">📡 Occupancy detector</h3>
+   <p class="mute">“Did anybody actually come?”</p>
+   <p style="margin-top:16px;font-size:22px">CO₂ · light · temperature · humidity every minute → <b style="color:var(--green)">occupied / empty</b></p>
+   <p style="margin-top:12px;font-size:22px">➜ no cameras, no personal data</p>
+  </div>
+  <div class="card col f zoom" style="border-color:var(--red)">
+   <span class="pill" style="color:var(--red)">TOGETHER</span>
+   <h3 style="font-size:34px;margin:18px 0 10px">👻 Ghost-booking audit</h3>
+   <p style="font-size:22px;margin-top:16px">Each booking → <b style="color:var(--green)">Used</b> or <b style="color:var(--red)">Ghost</b></p>
+   <p style="font-size:22px;margin-top:12px">Room used with no booking → <b style="color:var(--amber)">Unbooked use</b></p>
+   <p style="font-size:22px;margin-top:12px">Wasted energy in <b>kWh</b></p>
+  </div>
+ </div>
+</section>
+
+<!-- 4 DATA -->
+<section class="slide" data-title="Data" data-notes="<b>Data:</b> Both datasets are public with CC BY 4.0 licenses. Occupancy Detection from UCI gives labelled minutes; Hotel Booking Demand from Kaggle gives bookings with known outcome. No public study-room booking dataset exists, so hotels are a proxy, and we keep only fields a campus booking also has.">
+ <div class="kicker">Data sources</div>
+ <h2>Two public datasets <span class="mute" style="font-size:30px">(CC BY 4.0)</span></h2>
+ <div class="row" style="margin-top:34px">
+  <div class="card col f left">
+   <div class="pill">UCI ML Repository</div>
+   <h3 style="font-size:32px;margin:16px 0">Occupancy Detection</h3>
+   <div class="big" style="color:var(--cyan);font-size:84px"><span class="count" data-to="20560">0</span></div>
+   <p class="mute">one-minute sensor readings, labelled occupied / empty</p>
+   <p style="margin-top:14px;font-size:21px">⚠️ one office, February 2015</p>
+  </div>
+  <div class="card col f">
+   <div class="pill">Kaggle · Data in Brief (2019)</div>
+   <h3 style="font-size:32px;margin:16px 0">Hotel Booking Demand</h3>
+   <div class="big" style="color:var(--amber);font-size:84px"><span class="count" data-to="119390">0</span></div>
+   <p class="mute">bookings, with whether each one was used</p>
+   <p style="margin-top:14px;font-size:21px">⚠️ hotels as a proxy: no public study-room data exists</p>
+  </div>
+ </div>
+ <p class="f" style="margin-top:28px;font-size:22px">🔒 No personal data · demo campus schedule is <b>synthetic</b> and labelled as such</p>
+</section>
+
+<!-- 5 WORKFLOW -->
+<section class="slide" data-title="Data workflow" data-notes="<b>Workflow:</b> click through each step. Validation reports problems instead of silently fixing them. Sensor glitches are filled by time interpolation. We removed leakage columns such as reservation_status, which is the answer itself, and hotel-only fields like deposit type.">
+ <div class="kicker">Data processing</div>
+ <h2>Load → … → Summary, step by step</h2>
+ <div class="pipe" id="pipe"></div>
+ <div class="detail card" id="pipeDetail"></div>
+</section>
+
+<!-- 6 OCC EDA -->
+<section class="slide" data-title="What the sensors show" data-notes="<b>Exploration:</b> occupied minutes have about 16 times more light and double the CO2. Rooms are empty 79% of the time, which is why we use F1 instead of accuracy.">
+ <div class="kicker">Explore + visualize</div>
+ <h2>People leave a footprint in the air</h2>
+ <div class="row" style="margin-top:20px">
+  <div class="col">
+   <svg id="eda1" width="640" height="360"></svg>
+   <div class="legend"><span><i style="background:#5d7090"></i>empty</span><span><i style="background:var(--cyan)"></i>occupied</span></div>
+  </div>
+  <div class="col">
+   <div class="card f zoom" style="margin-bottom:22px"><div class="big" style="font-size:72px;color:var(--cyan)">×<span class="count" data-to="16.6" data-dec="1">0</span></div><p class="mute">more light when the room is occupied</p></div>
+   <div class="card f zoom"><div class="big" style="font-size:72px;color:var(--amber)"><span class="count" data-to="79">0</span>%</div><p class="mute">of minutes the room is empty → we judge models by <b style="color:var(--ink)">F1</b>, not accuracy</p></div>
+  </div>
+ </div>
+ 
+</section>
+
+<!-- 7 OCC RESULTS -->
+<section class="slide" data-title="Occupancy detector results" data-notes="<b>Occupancy results:</b> we compared four models with leave-whole-days-out cross-validation so the model never sees near-copies of test minutes. Logistic regression won and scored F1 0.97 and 0.98 on two test weeks it never saw. Light is the main signal.">
+ <div class="kicker">AI model 1 · Occupancy detector</div>
+ <h2>Logistic Regression wins on unseen days</h2>
+ <div class="row" style="margin-top:16px">
+  <div class="col">
+   <p class="mute" style="font-size:20px">F1 on the door-open test week (9,752 minutes)</p>
+   <svg id="occCmp" width="720" height="330"></svg>
+  </div>
+  <div style="width:560px">
+   <div class="row">
+    <div class="card col f zoom" style="text-align:center"><div class="big" style="font-size:66px;color:var(--green)"><span class="count" data-to="0.981" data-dec="3">0</span></div><p class="mute" style="font-size:19px">F1 · week 2</p></div>
+    <div class="card col f zoom" style="text-align:center"><div class="big" style="font-size:66px;color:var(--cyan)"><span class="count" data-to="99.2" data-dec="1">0</span>%</div><p class="mute" style="font-size:19px">accuracy · week 2</p></div>
+   </div>
+   <p class="mute f" style="font-size:20px;margin:18px 0 6px">What the model relies on</p>
+   <svg id="occImp" width="560" height="230" class="f"></svg>
+  </div>
+ </div>
+</section>
+
+<!-- 8 NS EDA -->
+<section class="slide" data-title="Who doesn't show up?" data-notes="<b>No-show exploration:</b> the further ahead someone books, the more likely they never come. Repeat users skip far less often.">
+ <div class="kicker">Explore + visualize</div>
+ <h2>The further ahead you book, the more you forget</h2>
+ <div class="row" style="margin-top:20px">
+  <div class="col"><p class="mute" style="font-size:20px">share of bookings not used, by days booked in advance</p><svg id="leadChart" width="900" height="440"></svg></div>
+  <div style="width:400px">
+   <div class="card f zoom" style="margin-bottom:22px"><p class="mute">new users</p><div class="big" style="font-size:70px;color:var(--red)"><span class="count" data-to="38">0</span>%</div><p class="mute">skip their booking</p></div>
+   <div class="card f zoom"><p class="mute">repeat users</p><div class="big" style="font-size:70px;color:var(--green)"><span class="count" data-to="16">0</span>%</div><p class="mute">skip their booking</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 NS RESULTS -->
+<section class="slide" data-title="No-show predictor results" data-notes="<b>No-show results:</b> trained on older bookings and tested on the newest 20%, like real use. Random forest ranks risk with AUC 0.77, catching 84% of unused bookings. Good enough for reminders, never for penalties. Equipment requests and lead time matter most.">
+ <div class="kicker">AI model 2 · No-show predictor</div>
+ <h2>Random Forest ranks the risky bookings</h2>
+ <div class="row" style="margin-top:10px">
+  <div style="width:420px">
+   <div class="card f zoom" style="text-align:center">
+    <svg id="gauge" width="340" height="200"></svg>
+    <p class="mute" style="margin-top:-6px">ROC AUC on the newest 23,713 bookings<br><span style="font-size:18px">(0.5 = coin flip, 1.0 = perfect)</span></p>
+   </div>
+   <div class="card f" style="margin-top:20px;text-align:center"><div class="big" style="font-size:66px;color:var(--amber)"><span class="count" data-to="84">0</span>%</div><p class="mute">of unused bookings caught → <b style="color:var(--ink)">reminders, not penalties</b></p></div>
+  </div>
+  <div class="col">
+   <p class="mute" style="font-size:20px">Model comparison (test F1)</p>
+   <svg id="nsCmp" width="760" height="250"></svg>
+   <p class="mute f" style="font-size:20px;margin-top:6px">What the model relies on</p>
+   <svg id="nsImp" width="760" height="250" class="f"></svg>
+  </div>
+ </div>
+</section>
+
+<!-- 10 AUDIT -->
+<section class="slide" data-title="Ghost-booking audit" data-notes="<b>Audit:</b> one real week of sensor data with a synthetic schedule of 21 bookings. Watch the AI replay the week: green bookings were used, red ones were ghosts. 11 ghost bookings, 16.5 kWh wasted, and 4.3 hours where the room was used without a booking.">
+ <div class="kicker">Both models together</div>
+ <h2>Replaying one week in study room B-204</h2>
+ <div class="legend" style="margin:6px 0 10px"><span><i style="background:var(--blue)"></i>AI: room occupied</span><span><i style="background:var(--green)"></i>used booking</span><span><i style="background:var(--red)"></i>ghost booking</span></div>
+ <svg id="audit" width="1420" height="330"></svg>
+ <div class="row" style="margin-top:24px">
+  <div class="card col" style="text-align:center"><div class="big" style="font-size:64px"><span id="kB">0</span></div><p class="mute">bookings</p></div>
+  <div class="card col" style="text-align:center"><div class="big" style="font-size:64px;color:var(--green)"><span id="kU">0</span></div><p class="mute">used</p></div>
+  <div class="card col" style="text-align:center"><div class="big" style="font-size:64px;color:var(--red)"><span id="kG">0</span></div><p class="mute">ghost bookings</p></div>
+  <div class="card col" style="text-align:center"><div class="big" style="font-size:64px;color:var(--amber)"><span id="kE">0</span></div><p class="mute">kWh wasted</p></div>
+  <div class="card col" style="text-align:center"><div class="big" style="font-size:64px;color:var(--violet)"><span id="kX">0</span>h</div><p class="mute">unbooked use</p></div>
+ </div>
+</section>
+
+<!-- 11 APP -->
+<section class="slide" data-title="The app (live demo)" data-notes="<b>Demo:</b> switch to the live app now: streamlit run app.py. Show the dirty file being cleaned, the invalid file being rejected, score one booking, then run the audit.">
+ <div class="kicker">Streamlit app · live demo</div>
+ <h2>Six pages, every step visible</h2>
+ <div style="position:relative;height:560px;margin-top:6px" id="shots">
+  <img class="shot" src="__IMG_SHOT_OVERVIEW__" style="position:absolute;width:700px;left:0;top:0">
+  <img class="shot" src="__IMG_SHOT_WORKFLOW__" style="position:absolute;width:700px;left:220px;top:30px">
+  <img class="shot" src="__IMG_SHOT_NOSHOW__" style="position:absolute;width:700px;left:440px;top:60px">
+  <img class="shot" src="__IMG_SHOT_AUDIT__" style="position:absolute;width:700px;left:660px;top:90px">
+ </div>
+ <p style="position:absolute;left:90px;bottom:62px;font-size:21px;background:var(--bg);padding:6px 0" class="mute">Uploads · downloads · invalid files get a clear message · <b style="color:var(--ink)">30 automated tests</b> incl. every page · <code style="color:var(--cyan)">streamlit run app.py</code></p>
+</section>
+
+<!-- 12 LIMITS -->
+<section class="slide" data-title="Limitations & ethics" data-notes="<b>Limitations:</b> be honest. One office, hotel proxy, synthetic schedule, uncertainty, drift. Ethics: no cameras, predictions only trigger reminders.">
+ <div class="kicker">Honest about the limits</div>
+ <h2>Limitations & ethics</h2>
+ <div class="row" style="margin-top:26px">
+  <div class="col"><ul class="bul">
+   <li class="f">Occupancy data from <b>one office</b>: re-check with a few days of campus data</li>
+   <li class="f">Light dominates: lights left on in an empty room can fool it</li>
+   <li class="f">Hotel bookings are a <b>proxy</b> for study rooms</li>
+   <li class="f">No-show risk is uncertain (AUC 0.77) and drifts: retrain each term</li>
+  </ul></div>
+  <div class="card f zoom" style="width:500px;align-self:flex-start;border-color:var(--green)">
+   <h3 style="font-size:30px;margin-bottom:12px">🛡️ Ethics by design</h3>
+   <ul class="bul"><li style="font-size:22px">No cameras, no microphones</li><li style="font-size:22px">No personal data in training</li><li style="font-size:22px">Risk ⇒ friendly reminder, <b>never</b> a penalty</li><li style="font-size:22px">Energy estimate is an assumption (1.5 kW)</li></ul>
+  </div>
+ </div>
+</section>
+
+<!-- 13 TEAM -->
+<section class="slide" data-title="Team" data-notes="<b>Team:</b> each member introduces their own part. Edit these roles to match what each person did.">
+ <div class="kicker">Team 2</div>
+ <h2>Who did what</h2>
+ <div class="team" id="team"></div>
+</section>
+
+<!-- 14 END -->
+<section class="slide" data-title="Conclusion" data-notes="<b>Close:</b> two questions a booking system can't answer: will it be used, and was it used. Next steps: a pilot sensor in one study room, retrain on real campus bookings, connect to CSC-305. Then invite questions.">
+ <div class="kicker">Conclusion</div>
+ <h2>From “reserved” to “<span class="grad">really used</span>”</h2>
+ <ul class="bul" style="margin-top:26px;max-width:1050px">
+  <li class="f">Two questions a booking system can't answer: <b>will it be used? was it used?</b></li>
+  <li class="f">Occupancy F1 <b style="color:var(--green)">0.97–0.98</b> on unseen days · no-show ranking AUC <b style="color:var(--amber)">0.77</b></li>
+  <li class="f">Next: pilot sensor in one study room → retrain on real campus bookings → connect to CSC-305</li>
+ </ul>
+ <div class="f zoom" style="position:absolute;right:110px;bottom:120px;text-align:right">
+  <div class="qa grad">Q&amp;A</div>
+  <p class="mute" style="font-size:20px">github.com/HassanAH02/ARTI</p>
+ </div>
+</section>
+
+<div id="bar"></div>
+<div id="foot"><span>Ghost Booking Detector · ARTI303 · Team 2</span><span id="num"></span></div>
+</div>
+<div id="hint">→ / click next · ← back · F full screen · O overview · N notes</div>
+<div id="notes"></div>
+<div id="grid"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const NS = "http://www.w3.org/2000/svg";
+const C = {cyan:"#3fd0c9",blue:"#4c9be8",green:"#48c78e",red:"#f2616b",amber:"#f5b748",violet:"#a78bfa",mute:"#93a4bf",grey:"#5d7090",grid:"#24406c"};
+function el(tag, attrs, parent, text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+const later=(fn,ms)=>setTimeout(fn,ms);
+
+/* ---------- scaling ---------- */
+const stage=document.getElementById("stage");
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener("resize",fit);fit();
+
+/* ---------- count-up ---------- */
+function countUp(node,to,dec=0,ms=1400){const t0=performance.now();
+ function f(t){const p=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-p,3),v=to*e;
+  node.textContent=dec?v.toFixed(dec):Math.round(v).toLocaleString("en-US");if(p<1)requestAnimationFrame(f);}
+ requestAnimationFrame(f);}
+
+/* ---------- horizontal bar chart ---------- */
+function hbars(svg,items,opts={}){svg.innerHTML="";const W=+svg.getAttribute("width"),H=+svg.getAttribute("height");
+ const lw=opts.labelW||210,max=opts.max||Math.max(...items.map(d=>d[1])),bh=Math.min(46,(H-10)/items.length-10);
+ items.forEach((d,i)=>{const y=6+i*(bh+10);
+  el("text",{x:lw-12,y:y+bh*0.68,"text-anchor":"end","font-size":opts.fs||19,fill:C.mute},svg,d[0]);
+  el("rect",{x:lw,y,width:W-lw-80,height:bh,rx:7,fill:"#16284a"},svg);
+  const r=el("rect",{x:lw,y,width:0,height:bh,rx:7,fill:d[2]||C.cyan,class:"bar"},svg);
+  const t=el("text",{x:lw+8,y:y+bh*0.68,"font-size":opts.fs||19,"font-weight":700},svg,"");
+  later(()=>{const w=(W-lw-80)*Math.max(0,d[1])/max;r.setAttribute("width",w);t.setAttribute("x",lw+w+10);
+   t.textContent=opts.fmt?opts.fmt(d[1]):d[1].toFixed(3);},120+i*140);});}
+
+/* ---------- builders per slide (run on enter) ---------- */
+const builders={
+ 0:()=>{const g=document.getElementById("titleRooms");g.innerHTML="";const names=["A-101","A-102","B-201","B-202","B-204","C-110","C-111","C-112","D-301","D-302","Lab 1","Lab 2","Lab 3","Lab 4","Lib 1"];
+  names.forEach(n=>{const d=document.createElement("div");d.className="room";d.dataset.l=n;g.appendChild(d);});
+  const rooms=[...g.children];let k=0;
+  clearInterval(window._ti);window._ti=setInterval(()=>{const r=rooms[Math.floor(Math.random()*rooms.length)];
+   r.className="room "+(Math.random()<0.4?"ghost":"used");later(()=>r.className="room",2600+Math.random()*1500);if(++k>400)clearInterval(window._ti);},420);},
+ 4:()=>buildPipe(),
+ 5:()=>{const s=document.getElementById("eda1");s.innerHTML="";const W=640,H=330,b=60;
+  const vars=[["Light (lux)",27.8,459.9,500],["CO₂ (ppm)",490.3,1037.7,1100],["Temp (°C)",20.3,21.7,25],["Humidity (%)",25.4,27.2,30]];
+  vars.forEach((v,i)=>{const x=b+i*150;el("text",{x:x+55,y:H+22,"text-anchor":"middle","font-size":17,fill:C.mute},s,v[0]);
+   [[v[1],C.grey,0],[v[2],C.cyan,58]].forEach(([val,col,dx],j)=>{const r=el("rect",{x:x+dx,y:H,width:50,height:0,rx:6,fill:col,class:"bar"},s);
+    const t=el("text",{x:x+dx+25,y:H-8,"text-anchor":"middle","font-size":15,"font-weight":700},s,"");
+    later(()=>{const h=(H-30)*val/v[3];r.setAttribute("y",H-h);r.setAttribute("height",h);t.setAttribute("y",H-h-8);t.textContent=val>100?Math.round(val):val.toFixed(1);},200+i*220+j*120);});});
+  s.setAttribute("height",H+30);},
+ 6:()=>{const rows=[...DATA.occ_cmp].sort((a,b)=>b.test_f1_door_open-a.test_f1_door_open);
+  hbars(document.getElementById("occCmp"),rows.map(r=>[r.model,r.test_f1_door_open,r.model==="LogisticRegression"?C.green:C.blue]),{max:1,labelW:230});
+  const imp=Object.entries(DATA.occ_imp).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  hbars(document.getElementById("occImp"),imp.map(d=>[d[0],d[1],C.cyan]),{labelW:150,fs:17,fmt:v=>v.toFixed(2)});},
+ 7:()=>{hbars(document.getElementById("leadChart"),DATA.lead.map(d=>[(d[0]==="same day"?d[0]:d[0]+" days"),d[1],d[1]>0.4?C.red:d[1]>0.25?C.amber:C.green]),{max:0.8,labelW:160,fs:20,fmt:v=>Math.round(v*100)+"%"});},
+ 8:()=>{const rows=[...DATA.ns_cmp].sort((a,b)=>b.test_f1_recent_bookings-a.test_f1_recent_bookings);
+  hbars(document.getElementById("nsCmp"),rows.map(r=>[r.model,r.test_f1_recent_bookings,r.model==="RandomForest"?C.green:C.blue]),{max:1,labelW:230,fs:18});
+  const nice={total_of_special_requests:"equipment requests",lead_time:"lead time",customer_type:"user type",previous_bookings_not_canceled:"past attended",group_size:"group size"};
+  const imp=Object.entries(DATA.ns_imp).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  hbars(document.getElementById("nsImp"),imp.map(d=>[nice[d[0]]||d[0],d[1],C.amber]),{labelW:230,fs:18,fmt:v=>v.toFixed(3)});
+  gauge(DATA.nm.roc_auc);},
+ 9:()=>buildAudit(),
+ 10:()=>{const imgs=[...document.querySelectorAll("#shots img")];imgs.forEach((im,i)=>{im.style.transition="none";im.style.opacity=0;im.style.transform="translateY(60px) rotate(-3deg)";
+   later(()=>{im.style.transition="all .8s cubic-bezier(.2,.8,.2,1)";im.style.opacity=1;im.style.transform="none";},250+i*450);});},
+ 12:()=>{const t=document.getElementById("team");t.innerHTML="";
+  [["Hassan Adnan ALHashim","Lead · problem definition · CSC-305 integration · demo"],["Anas Almaghshi","Loading + validation · dataset licenses"],["Mishary Al-Khalb","Cleaning + feature engineering"],["Hilan Alajmi","Exploration + visualizations"],["Turki Al Sugair","Models · evaluation · ghost audit"],["Salman Al Safwan","Streamlit app · tests · presentation"]]
+  .forEach((m,i)=>{const c=document.createElement("div");c.className="card f zoom";c.innerHTML=`<div class="avatar">${m[0].split(" ").map(w=>w[0]).slice(0,2).join("")}</div><b>${m[0]}</b><span>${m[1]}</span>`;t.appendChild(c);later(()=>c.classList.add("on"),150+i*160);});}
+};
+
+function gauge(v){const s=document.getElementById("gauge");s.innerHTML="";const cx=170,cy=170,r=130;
+ const arc=(a0,a1)=>{const p=a=>[cx+r*Math.cos(Math.PI*(1-a)),cy-r*Math.sin(Math.PI*(1-a))];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}`;};
+ el("path",{d:arc(0,1),stroke:"#16284a","stroke-width":26,fill:"none","stroke-linecap":"round"},s);
+ const m=el("path",{d:arc(0,0.001),stroke:C.amber,"stroke-width":26,fill:"none","stroke-linecap":"round"},s);
+ const t=el("text",{x:cx,y:cy-14,"text-anchor":"middle","font-size":58,"font-weight":800},s,"0.000");
+ el("text",{x:cx-r,y:cy+26,"text-anchor":"middle","font-size":15,fill:C.mute},s,"0.5");el("text",{x:cx+r,y:cy+26,"text-anchor":"middle","font-size":15,fill:C.mute},s,"1.0");
+ const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/1500),e=1-Math.pow(1-p,3),val=0.5+(v-0.5)*e;
+  m.setAttribute("d",arc(0,Math.max(0.001,(val-0.5)/0.5)));t.textContent=val.toFixed(3);if(p<1)requestAnimationFrame(f);})(t0);}
+
+const PIPE=[["📥","Load","UCI .txt files, CSV uploads and .csv.gz are read by one function; timestamps parsed; unnamed index dropped.","3 sensor files · 119,390 bookings"],
+ ["🔍","Validate","Checks required columns, numbers, physical ranges (CO₂ 300–5000 ppm), duplicates, time order. Reports problems, raises a clear error only if data is unusable.","found 715 zero-night + 180 zero-people bookings"],
+ ["🧹","Clean","Sensors: sort, drop duplicate timestamps, impossible values → time interpolation. Bookings: drop 5 leakage columns, children → 0, drop 825 invalid rows.","119,390 → 118,565 bookings"],
+ ["🔭","Explore","Statistics by class: occupied share 21 %, no-show rate 37 %, repeat users 16 % vs 38 %.","imbalanced → use F1"],
+ ["📊","Visualize","Class balance, distributions, correlation, sensor timeline, no-show by lead time, history and user type.","same charts in app, report, slides"],
+ ["🛠️","Transform","Sensors: CO₂ change + 5-minute rolling light/CO₂. Bookings: duration, group size, weekday, month; scaling + one-hot inside the model pipeline.","no hour-of-day, no hotel-only fields"],
+ ["💾","Export","Cleaned CSVs, model comparison tables, saved models; download buttons in the app.","outputs/exports/"],
+ ["🧾","Summary","summary.json holds every validation count, statistic and metric used in the report.","1 command rebuilds all numbers"]];
+let pipeIdx=-1;
+function buildPipe(){const p=document.getElementById("pipe");p.innerHTML="";PIPE.forEach((s,i)=>{const d=document.createElement("div");d.className="step";d.innerHTML=`<div class="i">${s[0]}</div><div class="n">${i+1}</div><div class="t">${s[1]}</div>`;d.onclick=e=>{e.stopPropagation();showPipe(i);};p.appendChild(d);});pipeIdx=-1;showPipe(0);}
+function showPipe(i){pipeIdx=i;[...document.querySelectorAll(".step")].forEach((s,k)=>s.classList.toggle("lit",k<=i));
+ const d=document.getElementById("pipeDetail");d.style.opacity=0;later(()=>{d.innerHTML=`<div class="kicker">${i+1} · ${PIPE[i][1]}</div><p style="font-size:28px">${PIPE[i][2]}</p><p style="margin-top:18px"><span class="pill">${PIPE[i][3]}</span></p>`;d.style.transition="opacity .4s";d.style.opacity=1;},150);}
+
+function buildAudit(){const s=document.getElementById("audit");s.innerHTML="";const W=1420,H=300,top=46,base=H-34;
+ DATA.days.forEach(d=>{const x=d.x*W;el("line",{x1:x,x2:x,y1:20,y2:base,stroke:C.grid,"stroke-dasharray":"4 6"},s);el("text",{x:x+6,y:H-8,"font-size":15,fill:C.mute},s,d.label);});
+ el("line",{x1:0,x2:W,y1:base,y2:base,stroke:C.grid},s);
+ const area=el("path",{d:"",fill:"rgba(76,155,232,.55)",stroke:C.blue,"stroke-width":1.5},s);
+ const head=el("line",{x1:0,x2:0,y1:10,y2:base,stroke:C.cyan,"stroke-width":2},s);
+ const bk=DATA.bookings.map(b=>{const g=el("g",{opacity:0},s);
+  el("rect",{x:b.a*W,y:top,width:Math.max(3,(b.b-b.a)*W),height:base-top,fill:b.v==="Used"?"rgba(72,199,142,.13)":"rgba(242,97,107,.16)"},g);
+  el("rect",{x:b.a*W,y:12,width:Math.max(4,(b.b-b.a)*W),height:22,rx:4,fill:b.v==="Used"?C.green:C.red},g);
+  if(b.v!=="Used")el("text",{x:b.a*W+(b.b-b.a)*W/2,y:29,"text-anchor":"middle","font-size":15},g,"👻");
+  return [b,g];});
+ const occ=DATA.occ;let k={B:0,U:0,G:0},start=performance.now(),dur=6500;
+ ["kB","kU","kG","kE","kX"].forEach(id=>document.getElementById(id).textContent="0");
+ cancelAnimationFrame(window._af);
+ (function f(t){const p=Math.min(1,(t-start)/dur);const pts=occ.filter(o=>o[0]<=p);
+  let d=`M0 ${base}`;pts.forEach(o=>{d+=` L${o[0]*W} ${base-o[1]*(base-top-6)}`;});if(pts.length)d+=` L${pts[pts.length-1][0]*W} ${base} Z`;
+  area.setAttribute("d",d);head.setAttribute("x1",p*W);head.setAttribute("x2",p*W);
+  bk.forEach(([b,g])=>{if(b.b<=p&&g.getAttribute("opacity")==="0"){g.setAttribute("opacity",1);g.style.transition="opacity .4s";k.B++;b.v==="Used"?k.U++:k.G++;
+   document.getElementById("kB").textContent=k.B;document.getElementById("kU").textContent=k.U;document.getElementById("kG").textContent=k.G;
+   document.getElementById("kE").textContent=(k.G*1.5).toFixed(1);}});
+  if(p<1)window._af=requestAnimationFrame(f);else{document.getElementById("kE").textContent=DATA.totals.wasted_kwh;countUp(document.getElementById("kX"),DATA.totals.unbooked_use_hours,1,900);head.setAttribute("opacity",0);}})(start);}
+
+/* ---------- deck engine ---------- */
+const slides=[...document.querySelectorAll(".slide")];let cur=0;
+function frags(i){return [...slides[i].querySelectorAll(".f:not(.on)")].filter(f=>!f.closest(".team"));}
+function enter(i){const sl=slides[i];
+ sl.querySelectorAll(".f").forEach(f=>{if(i!==0)f.classList.remove("on");});
+ if(i===4)pipeIdx=-1;
+ if(builders[i])builders[i]();
+ // auto-reveal: first fragment group immediately for slides without click-steps
+ later(()=>{sl.querySelectorAll(".count").forEach(c=>{if(!c.closest(".f")||c.closest(".f").classList.contains("on"))countUp(c,+c.dataset.to,+(c.dataset.dec||0));});},300);
+ if(i!==0&&i!==4&&i!==12){const fs=frags(i);if(!sl.querySelector(".bul")){fs.forEach((f,k)=>later(()=>reveal(f),250+k*260));}}
+}
+function reveal(f){f.classList.add("on");f.querySelectorAll(".count").forEach(c=>countUp(c,+c.dataset.to,+(c.dataset.dec||0)));}
+function go(i){if(i<0||i>=slides.length)return;slides.forEach((s,k)=>{s.classList.toggle("active",k===i);s.classList.toggle("past",k<i);});cur=i;
+ document.getElementById("bar").style.width=((i+1)/slides.length*100)+"%";document.getElementById("num").textContent=`${i+1} / ${slides.length}`;
+ document.getElementById("notes").innerHTML=slides[i].dataset.notes||"";location.hash=i+1;enter(i);}
+function next(){if(cur===4&&pipeIdx<PIPE.length-1){showPipe(pipeIdx+1);return;}const fs=frags(cur);if(fs.length){reveal(fs[0]);return;}go(cur+1);}
+function prev(){go(cur-1);}
+addEventListener("keydown",e=>{if(["ArrowRight","PageDown"," ","Enter"].includes(e.key)){e.preventDefault();next();}
+ else if(["ArrowLeft","PageUp","Backspace"].includes(e.key)){e.preventDefault();prev();}
+ else if(e.key==="Home")go(0);else if(e.key==="End")go(slides.length-1);
+ else if(e.key==="f"||e.key==="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+ else if(e.key==="n"||e.key==="N"){const n=document.getElementById("notes");n.style.display=n.style.display==="block"?"none":"block";}
+ else if(e.key==="o"||e.key==="O"||e.key==="Escape"){toggleGrid(e.key!=="Escape"||document.getElementById("grid").style.display==="grid");}});
+stage.addEventListener("click",e=>{if(e.target.closest(".step"))return;(e.clientX<innerWidth*0.25)?prev():next();});
+let tx=null;addEventListener("touchstart",e=>tx=e.touches[0].clientX);addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)dx<0?next():prev();tx=null;});
+function toggleGrid(on){const g=document.getElementById("grid");if(g.style.display==="grid"||!on){g.style.display="none";return;}
+ g.innerHTML="";slides.forEach((s,i)=>{const d=document.createElement("div");d.className="th";d.innerHTML=`<b>${i+1}</b><span>${s.dataset.title}</span>`;d.onclick=()=>{g.style.display="none";go(i);};g.appendChild(d);});g.style.display="grid";}
+later(()=>document.getElementById("hint").style.opacity=0,6000);
+go(Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1)));
+</script>
+</body>
+</html>
