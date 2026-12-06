@@ -81,7 +81,7 @@ bg.line.fill.background()
 text(s, 0.8, 1.8, 11.5, 1.2, ["Ghost Booking Detector"], 54, WHITE, True)
 text(s, 0.8, 3.0, 11.5, 0.8, ["AI for Smart Campus Learning Spaces"], 28,
      RGBColor(0xBE, 0xE3, 0xF8))
-text(s, 0.8, 4.2, 11.5, 1.8, ["ARTI303 Final Project · AI for Education · Group 5FA02 · Team 2",
+text(s, 0.8, 4.2, 11.5, 1.8, ["ARTI303 Final Project · AI for Education · Group 5MA2 · Team 2",
                               "Hassan Adnan ALHashim · Anas Almaghshi · Mishary Al-Khalb · "
                               "Hilan Alajmi · Turki Al Sugair · Salman Al Safwan"], 16, WHITE)
 
