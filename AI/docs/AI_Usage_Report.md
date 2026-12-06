@@ -71,6 +71,14 @@ All metrics in the report come from `outputs/summary.json`, produced by running
 * *(Each member: add what you reviewed or tested, e.g. read a module and can explain it, checked
   a dataset license, checked a figure in the report.)*
 
+**Roles (agreed by team vote)**
+* Hassan Adnan ALHashim: Team lead · report · AI usage report · slides and presentation
+* Anas Almaghshi: Data loading, validation and cleaning (data_io.py, cleaning.py)
+* Mishary Al-Khalb: Occupancy detector: features, training, evaluation (models.py)
+* Hilan Alajmi: No-show predictor: campus mapping, training, evaluation
+* Turki Al Sugair: Streamlit app, ghost-booking audit page and testing (app.py, tests/)
+* Salman Al Safwan: Exploration and visualizations (eda.py), report figures
+
 **Understanding and presentation**
 * Each member studied `docs/WHY_AND_HOW.md` for their part of the demo and prepared to explain
   it without the AI. *(Confirm before submission.)*

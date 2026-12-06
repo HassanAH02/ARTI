@@ -11,14 +11,14 @@ Press **N** on any slide to see the speaker notes.
 | 0:20 | Hassan | Slide 2 (problem) | "Students can't find study rooms, yet booked rooms sit empty: ghost bookings. In our booking data 37 % of bookings were never used. A booking system knows a room is reserved, not whether it is used." |
 | 0:50 | Hassan | Slide 3 (solution) | "Two models. Before a booking, the no-show predictor gives a risk so we can remind the student. After it, the occupancy detector reads CO2 and light to see if anyone came. Together: the ghost-booking audit." |
 | 1:20 | Anas | Slide 4 (data) | "Two public CC BY datasets: 20,560 labelled sensor minutes from UCI and 119,390 hotel bookings from Kaggle, used as a proxy because no public study-room data exists." |
-| 1:45 | Anas → Mishary | Slide 5 (workflow), click through the 8 steps | Anas: Load + Validate. Mishary: "Clean: sensor glitches are filled by time interpolation; we removed leakage columns like reservation_status, which is the answer itself, and hotel-only fields like deposit type." Transform: CO2 trend, rolling light. |
-| 2:40 | Hilan | Slides 6 and 8 (exploration) | "Occupied minutes have 16 times more light and double the CO2. Rooms are empty 79 % of the time, so we use F1, not accuracy. Bookings made far ahead are skipped far more often; repeat users skip 16 % vs 38 %." |
-| 3:20 | Turki | Slide 7 (occupancy results) | "Four models, compared with leave-whole-days-out validation. Logistic regression won: F1 0.97 and 0.98 on two weeks it never saw. Light is the main signal." |
-| 3:50 | Turki | Slide 9 (no-show results) | "Trained on older bookings, tested on the newest 20 %. Random forest: AUC 0.77, catches 84 % of unused bookings. Good for reminders, never for penalties." |
+| 1:45 | Anas | Slide 5 (workflow), click through the 8 steps | Load + Validate, then "Clean: sensor glitches are filled by time interpolation; we removed leakage columns like reservation_status, which is the answer itself, and hotel-only fields like deposit type." Transform: CO2 trend, rolling light. |
+| 2:40 | Salman | Slides 6 and 8 (exploration) | "Occupied minutes have 16 times more light and double the CO2. Rooms are empty 79 % of the time, so we use F1, not accuracy. Bookings made far ahead are skipped far more often; repeat users skip 16 % vs 38 %." |
+| 3:20 | Mishary | Slide 7 (occupancy results) | "Four models, compared with leave-whole-days-out validation. Logistic regression won: F1 0.97 and 0.98 on two weeks it never saw. Light is the main signal." |
+| 3:50 | Hilan | Slide 9 (no-show results) | "Trained on older bookings, tested on the newest 20 %. Random forest: AUC 0.77, catches 84 % of unused bookings. Good for reminders, never for penalties." |
 | 4:20 | Turki | Slide 10 (audit replay) | Let the animation play. "One real week in room B-204: 11 ghost bookings, 16.5 kWh wasted, 4.3 hours of use with no booking." |
-| 4:50 | Salman | **Switch to the app** | 1. *Data workflow* → choose **Dirty sample**: show the yellow warnings and the cleaning table. 2. Choose **Invalid file**: show the red message (no crash). 3. *No-show predictor* → set lead time 60 days, past cancellations 3 → risk goes up. 4. *Ghost booking audit* → show the totals and the chart. |
-| 6:20 | Salman | Slide 12 (limitations) | "One office, hotel proxy, synthetic demo schedule, AUC 0.77 drifts over time. No cameras, no personal data." |
-| 6:45 | Hassan | Slides 13–14 | "Each of us built one part (point to the team slide). Next: a pilot sensor in one study room and retraining on real campus bookings. Questions?" |
+| 4:50 | Turki | **Switch to the app** | 1. *Data workflow* → choose **Dirty sample**: show the yellow warnings and the cleaning table. 2. Choose **Invalid file**: show the red message (no crash). 3. *No-show predictor* → set lead time 60 days, past cancellations 3 → risk goes up. 4. *Ghost booking audit* → show the totals and the chart. |
+| 6:20 | Hassan | Slide 12 (limitations) | "One office, hotel proxy, synthetic demo schedule, AUC 0.77 drifts over time. No cameras, no personal data." |
+| 6:45 | Hassan | Slides 13–14 | "Each of us built one part, as agreed by team vote (point to the team slide). Next: a pilot sensor in one study room and retraining on real campus bookings. Questions?" |
 
 ## Likely questions and short answers
 

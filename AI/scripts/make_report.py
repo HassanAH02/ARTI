@@ -326,14 +326,14 @@ for r in [
     story.append(Paragraph(r, B, bulletText="•"))
 
 h1("13. Individual contributions")
-p("<i>Suggested split, to be confirmed and edited by the team before submission.</i>")
+p("Roles as agreed by team vote.")
 table([["Member", "Contribution"],
-       ["Hassan Adnan ALHashim", "Project lead, problem definition, integration with CSC-305, demo"],
-       ["Anas Almaghshi", "Data loading and validation (data_io.py), dataset licenses"],
-       ["Mishary Al-Khalb", "Cleaning and feature engineering (cleaning.py, features.py)"],
-       ["Hilan Alajmi", "Exploration and visualizations (eda.py), report figures"],
-       ["Turki Al Sugair", "Models and evaluation (models.py), ghost-booking audit (ghost.py)"],
-       ["Salman Al Safwan", "Streamlit app (app.py), tests, presentation"]], [5, 11.5])
+       ["Hassan Adnan ALHashim", "Team lead · report · AI usage report · slides and presentation"],
+       ["Anas Almaghshi", "Data loading, validation and cleaning (data_io.py, cleaning.py)"],
+       ["Mishary Al-Khalb", "Occupancy detector: features, training, evaluation (models.py)"],
+       ["Hilan Alajmi", "No-show predictor: campus mapping, training, evaluation"],
+       ["Turki Al Sugair", "Streamlit app, ghost-booking audit page and testing (app.py, tests/)"],
+       ["Salman Al Safwan", "Exploration and visualizations (eda.py), report figures"]], [5, 11.5])
 p("Generative AI assistance (Claude Code) was used; see docs/AI_Usage_Report.md.")
 
 

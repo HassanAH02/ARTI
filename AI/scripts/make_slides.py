@@ -189,14 +189,14 @@ text(s, 0.6, 1.5, 12, 5.3, [
     "Energy figure assumes 1.5 kW per room (configurable)"], 19, bullet=True)
 
 # 11 team
-s = slide("Team contributions", "Suggested split: edit before presenting")
+s = slide("Team contributions", "Roles as agreed by team vote")
 table(s, [["Member", "Contribution"],
-          ["Hassan Adnan ALHashim", "Lead, problem definition, CSC-305 integration, demo"],
-          ["Anas Almaghshi", "Loading and validation, dataset licenses"],
-          ["Mishary Al-Khalb", "Cleaning and feature engineering"],
-          ["Hilan Alajmi", "Exploration and visualizations"],
-          ["Turki Al Sugair", "Models, evaluation, ghost-booking audit"],
-          ["Salman Al Safwan", "Streamlit app, tests, presentation"]],
+          ["Hassan Adnan ALHashim", "Team lead · report · AI usage report · slides"],
+          ["Anas Almaghshi", "Data loading · validation · cleaning"],
+          ["Mishary Al-Khalb", "Occupancy detector model"],
+          ["Hilan Alajmi", "No-show predictor model"],
+          ["Turki Al Sugair", "Streamlit app · audit page · testing"],
+          ["Salman Al Safwan", "Exploration · visualizations"]],
       0.6, 1.8, 12, [4, 8], 16)
 
 # 12 thanks

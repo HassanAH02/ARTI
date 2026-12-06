@@ -101,7 +101,7 @@ table.t th{color:var(--mute);font-weight:600;font-size:17px;text-transform:upper
 </section>
 
 <!-- 2 PROBLEM -->
-<section class="slide" data-title="The problem" data-notes="<b>Problem:</b> Students can't find study rooms, yet booked rooms sit empty: ghost bookings. In our booking data 37% of bookings were never used. The booking app knows a room is reserved, not whether it is used.">
+<section class="slide" data-title="The problem" data-notes="<b>Hassan · Problem:</b> Students can't find study rooms, yet booked rooms sit empty: ghost bookings. In our booking data 37% of bookings were never used. The booking app knows a room is reserved, not whether it is used.">
  <div class="kicker">The problem</div>
  <h2>Booked… but <span style="color:var(--red)">empty</span></h2>
  <p class="sub">Students are turned away from rooms that nobody is using.</p>
@@ -122,7 +122,7 @@ table.t th{color:var(--mute);font-weight:600;font-size:17px;text-transform:upper
 </section>
 
 <!-- 3 SOLUTION -->
-<section class="slide" data-title="Our solution" data-notes="<b>Solution:</b> Two AI models. Before a booking the no-show predictor gives a risk, so we can send a reminder or release the room. After the booking the occupancy detector reads cheap room sensors to check whether anyone came. Together they produce the ghost-booking audit.">
+<section class="slide" data-title="Our solution" data-notes="<b>Hassan · Solution:</b> Two AI models. Before a booking the no-show predictor gives a risk, so we can send a reminder or release the room. After the booking the occupancy detector reads cheap room sensors to check whether anyone came. Together they produce the ghost-booking audit.">
  <div class="kicker">Our solution</div>
  <h2>Two AI models, one question each</h2>
  <div class="row" style="margin-top:40px;align-items:stretch">
@@ -151,7 +151,7 @@ table.t th{color:var(--mute);font-weight:600;font-size:17px;text-transform:upper
 </section>
 
 <!-- 4 DATA -->
-<section class="slide" data-title="Data" data-notes="<b>Data:</b> Both datasets are public with CC BY 4.0 licenses. Occupancy Detection from UCI gives labelled minutes; Hotel Booking Demand from Kaggle gives bookings with known outcome. No public study-room booking dataset exists, so hotels are a proxy, and we keep only fields a campus booking also has.">
+<section class="slide" data-title="Data" data-notes="<b>Anas · Data:</b> Both datasets are public with CC BY 4.0 licenses. Occupancy Detection from UCI gives labelled minutes; Hotel Booking Demand from Kaggle gives bookings with known outcome. No public study-room booking dataset exists, so hotels are a proxy, and we keep only fields a campus booking also has.">
  <div class="kicker">Data sources</div>
  <h2>Two public datasets <span class="mute" style="font-size:30px">(CC BY 4.0)</span></h2>
  <div class="row" style="margin-top:34px">
@@ -174,7 +174,7 @@ table.t th{color:var(--mute);font-weight:600;font-size:17px;text-transform:upper
 </section>
 
 <!-- 5 WORKFLOW -->
-<section class="slide" data-title="Data workflow" data-notes="<b>Workflow:</b> click through each step. Validation reports problems instead of silently fixing them. Sensor glitches are filled by time interpolation. We removed leakage columns such as reservation_status, which is the answer itself, and hotel-only fields like deposit type.">
+<section class="slide" data-title="Data workflow" data-notes="<b>Anas · Workflow:</b> click through each step. Validation reports problems instead of silently fixing them. Sensor glitches are filled by time interpolation. We removed leakage columns such as reservation_status, which is the answer itself, and hotel-only fields like deposit type.">
  <div class="kicker">Data processing</div>
  <h2>Load → … → Summary, step by step</h2>
  <div class="pipe" id="pipe"></div>
@@ -182,7 +182,7 @@ table.t th{color:var(--mute);font-weight:600;font-size:17px;text-transform:upper
 </section>
 
 <!-- 6 OCC EDA -->
-<section class="slide" data-title="What the sensors show" data-notes="<b>Exploration:</b> occupied minutes have about 16 times more light and double the CO2. Rooms are empty 79% of the time, which is why we use F1 instead of accuracy.">
+<section class="slide" data-title="What the sensors show" data-notes="<b>Salman · Exploration:</b> occupied minutes have about 16 times more light and double the CO2. Rooms are empty 79% of the time, which is why we use F1 instead of accuracy.">
  <div class="kicker">Explore + visualize</div>
  <h2>People leave a footprint in the air</h2>
  <div class="row" style="margin-top:20px">
@@ -199,7 +199,7 @@ table.t th{color:var(--mute);font-weight:600;font-size:17px;text-transform:upper
 </section>
 
 <!-- 7 OCC RESULTS -->
-<section class="slide" data-title="Occupancy detector results" data-notes="<b>Occupancy results:</b> we compared four models with leave-whole-days-out cross-validation so the model never sees near-copies of test minutes. Logistic regression won and scored F1 0.97 and 0.98 on two test weeks it never saw. Light is the main signal.">
+<section class="slide" data-title="Occupancy detector results" data-notes="<b>Mishary · Occupancy results:</b> we compared four models with leave-whole-days-out cross-validation so the model never sees near-copies of test minutes. Logistic regression won and scored F1 0.97 and 0.98 on two test weeks it never saw. Light is the main signal.">
  <div class="kicker">AI model 1 · Occupancy detector</div>
  <h2>Logistic Regression wins on unseen days</h2>
  <div class="row" style="margin-top:16px">
@@ -219,7 +219,7 @@ table.t th{color:var(--mute);font-weight:600;font-size:17px;text-transform:upper
 </section>
 
 <!-- 8 NS EDA -->
-<section class="slide" data-title="Who doesn't show up?" data-notes="<b>No-show exploration:</b> the further ahead someone books, the more likely they never come. Repeat users skip far less often.">
+<section class="slide" data-title="Who doesn't show up?" data-notes="<b>Salman · No-show exploration:</b> the further ahead someone books, the more likely they never come. Repeat users skip far less often.">
  <div class="kicker">Explore + visualize</div>
  <h2>The further ahead you book, the more you forget</h2>
  <div class="row" style="margin-top:20px">
@@ -232,7 +232,7 @@ table.t th{color:var(--mute);font-weight:600;font-size:17px;text-transform:upper
 </section>
 
 <!-- 9 NS RESULTS -->
-<section class="slide" data-title="No-show predictor results" data-notes="<b>No-show results:</b> trained on older bookings and tested on the newest 20%, like real use. Random forest ranks risk with AUC 0.77, catching 84% of unused bookings. Good enough for reminders, never for penalties. Equipment requests and lead time matter most.">
+<section class="slide" data-title="No-show predictor results" data-notes="<b>Hilan · No-show results:</b> trained on older bookings and tested on the newest 20%, like real use. Random forest ranks risk with AUC 0.77, catching 84% of unused bookings. Good enough for reminders, never for penalties. Equipment requests and lead time matter most.">
  <div class="kicker">AI model 2 · No-show predictor</div>
  <h2>Random Forest ranks the risky bookings</h2>
  <div class="row" style="margin-top:10px">
@@ -253,7 +253,7 @@ table.t th{color:var(--mute);font-weight:600;font-size:17px;text-transform:upper
 </section>
 
 <!-- 10 AUDIT -->
-<section class="slide" data-title="Ghost-booking audit" data-notes="<b>Audit:</b> one real week of sensor data with a synthetic schedule of 21 bookings. Watch the AI replay the week: green bookings were used, red ones were ghosts. 11 ghost bookings, 16.5 kWh wasted, and 4.3 hours where the room was used without a booking.">
+<section class="slide" data-title="Ghost-booking audit" data-notes="<b>Turki · Audit:</b> one real week of sensor data with a synthetic schedule of 21 bookings. Watch the AI replay the week: green bookings were used, red ones were ghosts. 11 ghost bookings, 16.5 kWh wasted, and 4.3 hours where the room was used without a booking.">
  <div class="kicker">Both models together</div>
  <h2>Replaying one week in study room B-204</h2>
  <div class="legend" style="margin:6px 0 10px"><span><i style="background:var(--blue)"></i>AI: room occupied</span><span><i style="background:var(--green)"></i>used booking</span><span><i style="background:var(--red)"></i>ghost booking</span></div>
@@ -268,7 +268,7 @@ table.t th{color:var(--mute);font-weight:600;font-size:17px;text-transform:upper
 </section>
 
 <!-- 11 APP -->
-<section class="slide" data-title="The app (live demo)" data-notes="<b>Demo:</b> switch to the live app now: streamlit run app.py. Show the dirty file being cleaned, the invalid file being rejected, score one booking, then run the audit.">
+<section class="slide" data-title="The app (live demo)" data-notes="<b>Turki · Live demo:</b> switch to the live app now: streamlit run app.py. Show the dirty file being cleaned, the invalid file being rejected, score one booking, then run the audit.">
  <div class="kicker">Streamlit app · live demo</div>
  <h2>Six pages, every step visible</h2>
  <div style="position:relative;height:560px;margin-top:6px" id="shots">
@@ -281,7 +281,7 @@ table.t th{color:var(--mute);font-weight:600;font-size:17px;text-transform:upper
 </section>
 
 <!-- 12 LIMITS -->
-<section class="slide" data-title="Limitations & ethics" data-notes="<b>Limitations:</b> be honest. One office, hotel proxy, synthetic schedule, uncertainty, drift. Ethics: no cameras, predictions only trigger reminders.">
+<section class="slide" data-title="Limitations & ethics" data-notes="<b>Hassan · Limitations:</b> be honest. One office, hotel proxy, synthetic schedule, uncertainty, drift. Ethics: no cameras, predictions only trigger reminders.">
  <div class="kicker">Honest about the limits</div>
  <h2>Limitations & ethics</h2>
  <div class="row" style="margin-top:26px">
@@ -299,14 +299,14 @@ table.t th{color:var(--mute);font-weight:600;font-size:17px;text-transform:upper
 </section>
 
 <!-- 13 TEAM -->
-<section class="slide" data-title="Team" data-notes="<b>Team:</b> each member introduces their own part. Edit these roles to match what each person did.">
+<section class="slide" data-title="Team" data-notes="<b>Hassan · Team:</b> roles as agreed by team vote; each member can explain their own part.">
  <div class="kicker">Team 2</div>
  <h2>Who did what</h2>
  <div class="team" id="team"></div>
 </section>
 
 <!-- 14 END -->
-<section class="slide" data-title="Conclusion" data-notes="<b>Close:</b> two questions a booking system can't answer: will it be used, and was it used. Next steps: a pilot sensor in one study room, retrain on real campus bookings, connect to CSC-305. Then invite questions.">
+<section class="slide" data-title="Conclusion" data-notes="<b>Hassan · Close:</b> two questions a booking system can't answer: will it be used, and was it used. Next steps: a pilot sensor in one study room, retrain on real campus bookings, connect to CSC-305. Then invite questions.">
  <div class="kicker">Conclusion</div>
  <h2>From “reserved” to “<span class="grad">really used</span>”</h2>
  <ul class="bul" style="margin-top:26px;max-width:1050px">
@@ -386,7 +386,7 @@ const builders={
  10:()=>{const imgs=[...document.querySelectorAll("#shots img")];imgs.forEach((im,i)=>{im.style.transition="none";im.style.opacity=0;im.style.transform="translateY(60px) rotate(-3deg)";
    later(()=>{im.style.transition="all .8s cubic-bezier(.2,.8,.2,1)";im.style.opacity=1;im.style.transform="none";},250+i*450);});},
  12:()=>{const t=document.getElementById("team");t.innerHTML="";
-  [["Hassan Adnan ALHashim","Lead · problem definition · CSC-305 integration · demo"],["Anas Almaghshi","Loading + validation · dataset licenses"],["Mishary Al-Khalb","Cleaning + feature engineering"],["Hilan Alajmi","Exploration + visualizations"],["Turki Al Sugair","Models · evaluation · ghost audit"],["Salman Al Safwan","Streamlit app · tests · presentation"]]
+  [["Hassan Adnan ALHashim","Team lead · report · AI usage report · slides"],["Anas Almaghshi","Data loading · validation · cleaning"],["Mishary Al-Khalb","Occupancy detector model"],["Hilan Alajmi","No-show predictor model"],["Turki Al Sugair","Streamlit app · audit page · testing"],["Salman Al Safwan","Exploration · visualizations"]]
   .forEach((m,i)=>{const c=document.createElement("div");c.className="card f zoom";c.innerHTML=`<div class="avatar">${m[0].split(" ").map(w=>w[0]).slice(0,2).join("")}</div><b>${m[0]}</b><span>${m[1]}</span>`;t.appendChild(c);later(()=>c.classList.add("on"),150+i*160);});}
 };
 
