@@ -47,7 +47,7 @@ def get_models(_cfg):
 
 
 def show_fig(fig):
-    st.pyplot(fig, clear_figure=True, use_container_width=False)
+    st.pyplot(fig, clear_figure=True, width="content")
 
 
 def csv_download(df: pd.DataFrame, label: str, name: str):
@@ -141,7 +141,7 @@ elif page == "1. Data workflow":
 
     st.header("1. Load")
     st.write(f"{len(raw):,} rows × {raw.shape[1]} columns")
-    st.dataframe(raw.head(20), use_container_width=True)
+    st.dataframe(raw.head(20), width="stretch")
 
     st.header("2. Validate")
     if rep.ok:
@@ -167,7 +167,7 @@ elif page == "1. Data workflow":
     # 4. Explore + 5. Visualize
     st.header("4. Explore")
     if kind == "Room sensor readings":
-        st.dataframe(eda.describe(clean, data_io.OCC_SENSORS), use_container_width=True)
+        st.dataframe(eda.describe(clean, data_io.OCC_SENSORS), width="stretch")
         summ = eda.occupancy_summary(clean)
         st.header("5. Visualize")
         if "Occupancy" in clean.columns:
@@ -184,12 +184,12 @@ elif page == "1. Data workflow":
         feats = add_occupancy_features(clean, cfg["occupancy"]["rolling_window"])
         st.write("Added trend features: CO2 change per minute, 5-minute rolling CO2 and light, "
                  "temperature change.")
-        st.dataframe(feats.head(10), use_container_width=True)
+        st.dataframe(feats.head(10), width="stretch")
         export = feats
     else:
         st.dataframe(eda.describe(clean, ["lead_time", "duration_nights", "group_size",
                                           "previous_cancellations", "total_of_special_requests"]),
-                     use_container_width=True)
+                     width="stretch")
         summ = eda.booking_summary(clean)
         st.header("5. Visualize")
         c1, c2 = st.columns(2)
@@ -205,7 +205,7 @@ elif page == "1. Data workflow":
                  "after the outcome (leakage). Numbers are scaled and categories one-hot encoded "
                  "inside the model pipeline.")
         export = clean[ns_model.features + ["is_canceled"]]
-        st.dataframe(export.head(10), use_container_width=True)
+        st.dataframe(export.head(10), width="stretch")
 
     st.header("7. Export")
     csv_download(export, "⬇️ Download cleaned + transformed data", "cleaned_data.csv")
@@ -230,7 +230,7 @@ leave-days-out cross-validated F1 of four models).""")
             metric_row(m)
         comp = pd.DataFrame(occ_model.extra["comparison"])
         st.subheader("Model comparison")
-        st.dataframe(comp, use_container_width=True)
+        st.dataframe(comp, width="stretch")
         c1, c2 = st.columns(2)
         with c1:
             show_fig(models.plot_comparison(comp, "F1 by model"))
@@ -274,7 +274,7 @@ leave-days-out cross-validated F1 of four models).""")
             metric_row(models.evaluate(feats["Occupancy"], feats["occupied_probability"]))
         if "date" in feats.columns:
             show_fig(eda.plot_timeline(feats, feats["predicted"].values))
-        st.dataframe(feats.head(200), use_container_width=True)
+        st.dataframe(feats.head(200), width="stretch")
         csv_download(feats, "⬇️ Download predictions", "occupancy_predictions.csv")
 
 # ====================================================================== NO-SHOW
@@ -308,7 +308,7 @@ validation period).""")
             st.warning("Suggested action: send a reminder 2 hours before and ask the student to "
                        "confirm, or release the room if not confirmed.")
         with st.expander("How campus fields map to the model"):
-            st.dataframe(campus_booking_to_features(b), use_container_width=True)
+            st.dataframe(campus_booking_to_features(b), width="stretch")
     with t2:
         st.write("Columns: booking_id, room, start, end, lead_time_days, and optionally slots, "
                  "group_size, role, user_past_cancellations, user_past_attended, "
@@ -322,12 +322,12 @@ validation period).""")
             st.error(f"❌ {exc}")
             st.stop()
         scored = scored.sort_values("noshow_risk", ascending=False)
-        st.dataframe(scored, use_container_width=True)
+        st.dataframe(scored, width="stretch")
         csv_download(scored, "⬇️ Download risk scores", "noshow_risk.csv")
     with t3:
         metric_row(m)
         comp = pd.DataFrame(ns_model.extra["comparison"])
-        st.dataframe(comp, use_container_width=True)
+        st.dataframe(comp, width="stretch")
         c1, c2 = st.columns(2)
         with c1:
             show_fig(models.plot_comparison(comp, "F1 by model"))
@@ -381,10 +381,10 @@ elif page == "4. Ghost booking audit":
     def colour(v):
         return {"Ghost booking": "background-color:#fed7d7", "Used": "background-color:#c6f6d5"
                 }.get(v, "")
-    st.dataframe(result.style.map(colour, subset=["verdict"]), use_container_width=True)
+    st.dataframe(result.style.map(colour, subset=["verdict"]), width="stretch")
     csv_download(result, "⬇️ Download audit", "ghost_booking_audit.csv")
     st.subheader("Room used without a booking")
-    st.dataframe(unbooked, use_container_width=True)
+    st.dataframe(unbooked, width="stretch")
 
 # ====================================================================== LIMITS
 else:
