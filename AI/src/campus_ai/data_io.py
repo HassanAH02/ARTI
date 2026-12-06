@@ -114,8 +114,10 @@ def validate_occupancy(df: pd.DataFrame, valid_ranges: dict[str, list[float]],
     required = OCC_SENSORS + (["Occupancy"] if require_target else [])
     missing_cols = [c for c in required if c not in df.columns]
     if missing_cols:
+        found = [c for c in df.columns if c != "date"][:8]
         raise DataValidationError(
-            f"Missing required sensor columns: {missing_cols}. Expected at least {OCC_SENSORS}.")
+            f"This is not a sensor file. Missing columns: {', '.join(missing_cols)}. "
+            f"The file has: {', '.join(map(str, found)) or 'no columns'}.")
 
     rep = ValidationReport("sensor readings", len(df), df.shape[1])
     for col in OCC_SENSORS:

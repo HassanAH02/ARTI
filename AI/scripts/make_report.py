@@ -77,7 +77,7 @@ story += [Spacer(1, 3 * cm),
           Paragraph("Topic area: <b>AI for Education</b>",
                     ParagraphStyle("c", parent=P, alignment=TA_CENTER, fontSize=11)),
           Spacer(1, 1.2 * cm),
-          Paragraph("<b>Group 5MA2 · Team 2</b>", ParagraphStyle("c2", parent=P,
+          Paragraph("<b>Group 5FA02 · Team 2</b>", ParagraphStyle("c2", parent=P,
                                                               alignment=TA_CENTER, fontSize=12)),
           Paragraph("Hassan Adnan ALHashim · Anas Almaghshi · Mishary Al-Khalb<br/>"
                     "Hilan Alajmi · Turki Al Sugair · Salman Al Safwan",

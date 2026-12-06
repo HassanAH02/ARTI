@@ -48,7 +48,7 @@ def test_dirty_sample_is_detected_and_fixed(cfg, sample_dir):
 
 def test_invalid_file_rejected(cfg, sample_dir):
     df = data_io.load_occupancy(sample_dir / "sensor_readings_invalid.csv")
-    with pytest.raises(data_io.DataValidationError, match="Missing required"):
+    with pytest.raises(data_io.DataValidationError, match="Missing columns"):
         data_io.validate_occupancy(df, cfg["occupancy"]["valid_ranges"])
 
 

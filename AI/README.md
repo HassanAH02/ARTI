@@ -1,7 +1,7 @@
 # Ghost Booking Detector: AI for Smart Campus Learning Spaces
 
 **ARTI303 Programming for Artificial Intelligence, Final Project** · Topic area: **AI for Education**
-Group 5MA2 · **Team 2**: Hassan Adnan ALHashim, Anas Almaghshi, Mishary Al-Khalb, Hilan Alajmi,
+Group 5FA02 · **Team 2**: Hassan Adnan ALHashim, Anas Almaghshi, Mishary Al-Khalb, Hilan Alajmi,
 Turki Al Sugair, Salman Al Safwan.
 
 Students often can't find a free study room, yet many booked rooms sit empty because the person

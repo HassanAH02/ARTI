@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Group | 5MA2 · Team 2 |
+| Group | 5FA02 · Team 2 |
 | Members | Hassan Adnan ALHashim, Anas Almaghshi, Mishary Al-Khalb, Hilan Alajmi, Turki Al Sugair, Salman Al Safwan |
 | Category | AI for Education |
 | Title | Ghost Booking Detector: AI for Smart Campus Learning Spaces |

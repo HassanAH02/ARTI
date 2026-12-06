@@ -72,7 +72,7 @@ except (ConfigError, models.ModelNotTrainedError) as exc:
 page = st.sidebar.radio("Pages", ["Overview", "1. Data workflow", "2. Occupancy detector",
                                   "3. No-show predictor", "4. Ghost booking audit",
                                   "5. Limitations & ethics"])
-st.sidebar.caption("ARTI303 Final Project · AI for Education\nGroup 5MA2 · Team 2")
+st.sidebar.caption("ARTI303 Final Project · AI for Education\nGroup 5FA02 · Team 2")
 
 
 # ====================================================================== OVERVIEW
