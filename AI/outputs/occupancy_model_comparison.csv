@@ -1,0 +1,5 @@
+model,cv_f1_mean,cv_f1_std,cv_roc_auc,seconds,test_f1_door_closed,test_f1_door_open
+LogisticRegression,0.9552,0.4173,0.9919,0.0586,0.9715,0.9807
+GradientBoosting,0.9413,0.0329,0.992,1.944,0.9333,0.9384
+RandomForest,0.9403,0.0347,0.9918,3.1776,0.9135,0.8994
+Baseline,0.0,0.0,0.5,0.0206,0.0,0.0

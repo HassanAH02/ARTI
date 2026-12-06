@@ -1,0 +1,53 @@
+# Ghost Booking Detector - configuration (ARTI303 Final Project)
+# Every path is relative to the AI/ folder. Copy config.example.yaml to start fresh.
+
+project:
+  name: "Ghost Booking Detector: AI for Smart Campus Learning Spaces"
+  random_seed: 42
+
+paths:
+  occupancy_train: data/raw/datatraining.txt
+  occupancy_test_closed: data/raw/datatest.txt   # door closed during measurement
+  occupancy_test_open: data/raw/datatest2.txt    # door mostly open (harder, longer)
+  bookings: data/raw/hotel_bookings.csv.gz
+  outputs: outputs
+  figures: docs/figures
+  log_file: outputs/pipeline.log
+
+occupancy:
+  features: [Temperature, Humidity, Light, CO2, HumidityRatio]
+  target: Occupancy
+  # Physically plausible ranges used by validation (indoor room, UCI sensor specs)
+  valid_ranges:
+    Temperature: [10, 40]     # deg C
+    Humidity: [0, 100]        # % relative humidity
+    Light: [0, 2000]          # lux
+    CO2: [300, 5000]          # ppm
+    HumidityRatio: [0, 0.03]  # kg water / kg air
+  rolling_window: 5           # minutes, for smoothed + delta features
+  cv_folds: 5
+
+noshow:
+  target: is_canceled
+  # Only features a campus booking system also knows at booking time.
+  # Columns that are written after the booking outcome (reservation_status, assigned_room_type,
+  # booking_changes, days_in_waiting_list) are dropped to avoid target leakage.
+  numeric_features: [lead_time, duration_nights, group_size, previous_cancellations,
+                     previous_bookings_not_canceled, is_repeated_guest,
+                     total_of_special_requests, weekday, month]
+  # deposit_type and market_segment are strong in hotels but do not exist on campus
+  # (no deposits, every booking is made in the app), so they are left out on purpose.
+  categorical_features: [customer_type]
+  test_size: 0.2
+  sample_rows: null          # set e.g. 30000 for a quicker run
+  decision_threshold: auto   # tuned on the latest 15 % of training bookings; or a number e.g. 0.5
+
+models:
+  n_estimators: 200
+  max_depth: null
+
+ghost_audit:
+  min_occupied_fraction: 0.2   # booking counts as "used" if >= 20% of its minutes are occupied
+  min_unbooked_minutes: 15     # occupied stretch outside bookings shorter than this is ignored
+  room_power_kw: 1.5           # lights + HVAC share for one study room (assumption, see report)
+  high_risk_threshold: 0.5     # no-show probability above which a booking is flagged

@@ -1,0 +1,5 @@
+model,cv_f1_mean,cv_f1_std,cv_roc_auc,seconds,test_f1_recent_bookings
+RandomForest,0.7093,0.0004,0.8588,2.1763,0.6633
+GradientBoosting,0.6866,0.0025,0.8545,1.1978,0.6422
+LogisticRegression,0.6567,0.0037,0.7885,0.1812,0.6334
+Baseline,0.0,0.0,0.5,0.0856,0.0

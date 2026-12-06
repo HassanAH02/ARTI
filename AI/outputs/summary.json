@@ -1,0 +1,309 @@
+{
+  "generated": "2026-12-06 10:50",
+  "runtime_seconds": 23.2,
+  "occupancy": {
+    "validation": {
+      "train": {
+        "dataset": "sensor readings",
+        "rows": 8143,
+        "columns": 7,
+        "missing_values": {},
+        "out_of_range": {},
+        "non_numeric": {},
+        "duplicate_rows": 0,
+        "issues": [],
+        "ok": true,
+        "cleaning": {
+          "rows_before": 8143,
+          "rows_after": 8143,
+          "actions": {}
+        }
+      },
+      "door_closed": {
+        "dataset": "sensor readings",
+        "rows": 2665,
+        "columns": 7,
+        "missing_values": {},
+        "out_of_range": {},
+        "non_numeric": {},
+        "duplicate_rows": 0,
+        "issues": [],
+        "ok": true,
+        "cleaning": {
+          "rows_before": 2665,
+          "rows_after": 2665,
+          "actions": {}
+        }
+      },
+      "door_open": {
+        "dataset": "sensor readings",
+        "rows": 9752,
+        "columns": 7,
+        "missing_values": {},
+        "out_of_range": {},
+        "non_numeric": {},
+        "duplicate_rows": 0,
+        "issues": [],
+        "ok": true,
+        "cleaning": {
+          "rows_before": 9752,
+          "rows_after": 9752,
+          "actions": {}
+        }
+      }
+    },
+    "eda": {
+      "rows": 8143,
+      "from": "2015-02-04 17:51:00",
+      "to": "2015-02-10 09:33:00",
+      "occupied_share": 0.212,
+      "mean_by_class": {
+        "Temperature": {
+          "0": 20.33,
+          "1": 21.67
+        },
+        "Humidity": {
+          "0": 25.35,
+          "1": 27.15
+        },
+        "Light": {
+          "0": 27.78,
+          "1": 459.85
+        },
+        "CO2": {
+          "0": 490.32,
+          "1": 1037.7
+        },
+        "HumidityRatio": {
+          "0": 0.0,
+          "1": 0.0
+        }
+      }
+    },
+    "selected_model": "LogisticRegression",
+    "features": [
+      "Temperature",
+      "Humidity",
+      "Light",
+      "CO2",
+      "HumidityRatio",
+      "CO2_diff",
+      "CO2_roll",
+      "Light_roll",
+      "Temperature_diff"
+    ],
+    "comparison": [
+      {
+        "model": "LogisticRegression",
+        "cv_f1_mean": 0.9552,
+        "cv_f1_std": 0.4173,
+        "cv_roc_auc": 0.9919,
+        "seconds": 0.0586,
+        "test_f1_door_closed": 0.9715,
+        "test_f1_door_open": 0.9807
+      },
+      {
+        "model": "GradientBoosting",
+        "cv_f1_mean": 0.9413,
+        "cv_f1_std": 0.0329,
+        "cv_roc_auc": 0.992,
+        "seconds": 1.944,
+        "test_f1_door_closed": 0.9333,
+        "test_f1_door_open": 0.9384
+      },
+      {
+        "model": "RandomForest",
+        "cv_f1_mean": 0.9403,
+        "cv_f1_std": 0.0347,
+        "cv_roc_auc": 0.9918,
+        "seconds": 3.1776,
+        "test_f1_door_closed": 0.9135,
+        "test_f1_door_open": 0.8994
+      },
+      {
+        "model": "Baseline",
+        "cv_f1_mean": 0.0,
+        "cv_f1_std": 0.0,
+        "cv_roc_auc": 0.5,
+        "seconds": 0.0206,
+        "test_f1_door_closed": 0.0,
+        "test_f1_door_open": 0.0
+      }
+    ],
+    "test_metrics": {
+      "door_closed": {
+        "accuracy": 0.9786,
+        "precision": 0.9463,
+        "recall": 0.9979,
+        "f1": 0.9715,
+        "roc_auc": 0.9919,
+        "confusion_matrix": [
+          [
+            1638,
+            55
+          ],
+          [
+            2,
+            970
+          ]
+        ],
+        "n": 2665
+      },
+      "door_open": {
+        "accuracy": 0.9918,
+        "precision": 0.9677,
+        "recall": 0.9941,
+        "f1": 0.9807,
+        "roc_auc": 0.9965,
+        "confusion_matrix": [
+          [
+            7635,
+            68
+          ],
+          [
+            12,
+            2037
+          ]
+        ],
+        "n": 9752
+      }
+    },
+    "importance": {
+      "CO2_diff": -0.0004,
+      "Humidity": 0.0,
+      "HumidityRatio": 0.0,
+      "Temperature_diff": 0.0003,
+      "CO2_roll": 0.0009,
+      "CO2": 0.0025,
+      "Temperature": 0.0332,
+      "Light_roll": 0.1366,
+      "Light": 0.7033
+    }
+  },
+  "noshow": {
+    "validation": {
+      "dataset": "bookings",
+      "rows": 119390,
+      "columns": 32,
+      "missing_values": {
+        "children": 4
+      },
+      "out_of_range": {
+        "zero_length_booking": 715,
+        "zero_people": 180,
+        "negative_price": 1
+      },
+      "non_numeric": {},
+      "duplicate_rows": 31994,
+      "issues": [
+        "Missing values: {'children': 4}",
+        "Impossible values: {'zero_length_booking': 715, 'zero_people': 180, 'negative_price': 1}",
+        "31994 exact duplicate rows (kept: identical bookings can be genuine, e.g. group bookings)"
+      ],
+      "ok": false,
+      "cleaning": {
+        "rows_before": 119390,
+        "rows_after": 118565,
+        "actions": {
+          "dropped leakage columns": 5,
+          "children missing -> 0": 4,
+          "dropped zero-length / zero-people / negative lead-time bookings": 825
+        }
+      }
+    },
+    "eda": {
+      "rows": 118565,
+      "no_show_rate": 0.373,
+      "no_show_rate_by_deposit": {
+        "No Deposit": 0.286,
+        "Non Refund": 0.994,
+        "Refundable": 0.222
+      },
+      "no_show_rate_repeat_vs_new": {
+        "0": 0.379,
+        "1": 0.157
+      }
+    },
+    "selected_model": "RandomForest",
+    "features": [
+      "lead_time",
+      "duration_nights",
+      "group_size",
+      "previous_cancellations",
+      "previous_bookings_not_canceled",
+      "is_repeated_guest",
+      "total_of_special_requests",
+      "weekday",
+      "month",
+      "customer_type"
+    ],
+    "train_rows": 94852,
+    "test_rows": 23713,
+    "comparison": [
+      {
+        "model": "RandomForest",
+        "cv_f1_mean": 0.7093,
+        "cv_f1_std": 0.0004,
+        "cv_roc_auc": 0.8588,
+        "seconds": 2.1763,
+        "test_f1_recent_bookings": 0.6633
+      },
+      {
+        "model": "GradientBoosting",
+        "cv_f1_mean": 0.6866,
+        "cv_f1_std": 0.0025,
+        "cv_roc_auc": 0.8545,
+        "seconds": 1.1978,
+        "test_f1_recent_bookings": 0.6422
+      },
+      {
+        "model": "LogisticRegression",
+        "cv_f1_mean": 0.6567,
+        "cv_f1_std": 0.0037,
+        "cv_roc_auc": 0.7885,
+        "seconds": 0.1812,
+        "test_f1_recent_bookings": 0.6334
+      },
+      {
+        "model": "Baseline",
+        "cv_f1_mean": 0.0,
+        "cv_f1_std": 0.0,
+        "cv_roc_auc": 0.5,
+        "seconds": 0.0856,
+        "test_f1_recent_bookings": 0.0
+      }
+    ],
+    "test_metrics": {
+      "recent_bookings": {
+        "accuracy": 0.6514,
+        "precision": 0.5489,
+        "recall": 0.8379,
+        "f1": 0.6633,
+        "roc_auc": 0.7744,
+        "confusion_matrix": [
+          [
+            7304,
+            6691
+          ],
+          [
+            1575,
+            8143
+          ]
+        ],
+        "n": 23713
+      }
+    },
+    "importance": {
+      "month": 0.0007,
+      "previous_cancellations": 0.0011,
+      "duration_nights": 0.002,
+      "is_repeated_guest": 0.0022,
+      "weekday": 0.003,
+      "group_size": 0.0056,
+      "previous_bookings_not_canceled": 0.0088,
+      "customer_type": 0.0598,
+      "lead_time": 0.069,
+      "total_of_special_requests": 0.1258
+    }
+  }
+}
