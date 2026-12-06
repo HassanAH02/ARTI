@@ -21,6 +21,9 @@ public data by our own pipeline.
 | 2 | "Must be in the same topic [as CSC-305], make it work in both, we only want the AI part; local and GitHub; due today" | idea combining no-show prediction and occupancy detection for the CSC-305 booking app |
 | 3 | "The topic is about Education", "the team is 2, not 6" | framing as AI for Education, team name fixed |
 | 4 | (implementation) build the pipeline, models, app, tests and documents | the code in `src/`, `app.py`, `tests/`, `docs/` |
+| 5 | "Try GitHub now", "push to main" | pushed the project to the ARTI repository |
+| 6 | "Run the app" | installed the requirements on our laptop, trained the models and started the Streamlit app |
+| 7 | "Make slides active ... using HTML" | the animated presentation `docs/presentation/index.html` |
 
 ## 3. Verification and corrections
 
@@ -42,7 +45,36 @@ All metrics in the report come from `outputs/summary.json`, produced by running
 
 ## 4. What the team did independently
 
-*To be completed by the team before submission:* describe what each member reviewed, changed,
-tested or presented (e.g. checked the dataset licenses, ran the app on their own laptop, wrote
-parts of the report, prepared the demo). The table in the report's "Individual contributions"
-section should match this.
+> **Draft, to be checked and completed by the team before submission.** It lists only what we
+> can show from our own work; add anything each member did that is missing, and remove anything
+> that is not accurate.
+
+**Before and around the AI assistance**
+* **Built the system this project extends.** The CSC-305 *Smart University Resource Optimizer*
+  (room booking app with NL2SQL search, booking rules, hardware matching and an audit log) was
+  designed and built by our team in CSC-305. The idea of detecting ghost bookings comes from
+  that app's real gap: it knows a room is booked, but not whether it is used.
+* **Chose the problem and scope.** We decided the project must stay in the same topic as our
+  CSC-305 work, that it falls under *AI for Education*, and that this course only needs the AI
+  part (not the booking app itself).
+* **Registered the topic** in the course topic-selection sheet under Team 2.
+* **Directed and corrected the AI.** We rejected or changed its output where it did not match
+  our situation, for example correcting the team number (Team 2, not Team 6), requiring the
+  project in a separate `AI` folder both locally and on GitHub, and asking for an interactive
+  HTML presentation instead of only PowerPoint.
+
+**Verification we did ourselves**
+* Installed the requirements and ran the app on our own Windows laptop
+  (`streamlit run app.py`); the pipeline retrained the models and reproduced the reported
+  results (occupancy F1 0.97 / 0.98, no-show ROC AUC 0.77).
+* Checked the app pages, including the invalid and dirty sample files.
+* *(Each member: add what you reviewed or tested, e.g. read a module and can explain it, checked
+  a dataset license, checked a figure in the report.)*
+
+**Understanding and presentation**
+* Each member studied `docs/WHY_AND_HOW.md` for their part of the demo and prepared to explain
+  it without the AI. *(Confirm before submission.)*
+
+**Statement.** The code, report and slides were generated with Claude Code under our direction.
+The project idea, the CSC-305 system it builds on, the scope decisions, the topic registration,
+the testing on our own machine and the live presentation are our own work.
