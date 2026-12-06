@@ -13,17 +13,16 @@
 No AI model is used *inside* the application: both classifiers are trained with scikit-learn on
 public data by our own pipeline.
 
-## 2. Prompt log (main prompts)
+## 2. Prompt log (important prompts only)
 
 | # | Prompt (summary of what we asked) | What the AI produced |
 |---|---|---|
-| 1 | "Help me work out a plan for this project" with the ARTI303 guidelines PDF and our CSC-305 repository | a 4-step plan; questions about topic, location, team and deadline |
-| 2 | "Must be in the same topic [as CSC-305], make it work in both, we only want the AI part; local and GitHub; due today" | idea combining no-show prediction and occupancy detection for the CSC-305 booking app |
-| 3 | "The topic is about Education", "the team is 2, not 6" | framing as AI for Education, team name fixed |
-| 4 | (implementation) build the pipeline, models, app, tests and documents | the code in `src/`, `app.py`, `tests/`, `docs/` |
-| 5 | "Try GitHub now", "push to main" | pushed the project to the ARTI repository |
-| 6 | "Run the app" | installed the requirements on our laptop, trained the models and started the Streamlit app |
-| 7 | "Make slides active ... using HTML" | the animated presentation `docs/presentation/index.html` |
+| 1 | "Help me work out a plan for this project" with the ARTI303 guidelines PDF and our CSC-305 repository | a 4-step plan |
+| 2 | "Must be in the same topic [as CSC-305], make it work in both, we only want the AI part" | the idea: no-show prediction + occupancy detection for the CSC-305 booking app |
+| 3 | "The topic is about Education" | framing as AI for Education |
+| 4 | Build the data pipeline, both models, the Streamlit app, tests and documents | the code in `src/`, `app.py`, `tests/` and the report |
+| 5 | "Make slides active ... using HTML" | the animated presentation `docs/presentation/index.html` |
+| 6 | "Is it ok in the Project Requirements?" | a check against every guideline; added "why AI", error analysis and expected behaviour of sample inputs |
 
 ## 3. Verification and corrections
 
