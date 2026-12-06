@@ -1,7 +1,7 @@
 # AI Usage Report
 
-**Project:** Ghost Booking Detector: AI for Smart Campus Learning Spaces
-**Course:** ARTI303 · Group 5MA2 · Team 2
+**Project:** Ghost Booking Detector: AI for Smart Campus Learning Spaces  
+**Course:** ARTI303 · Group 5MA2 · Team 2  
 **Date:** 6 December 2026
 
 ## 1. Tools used
